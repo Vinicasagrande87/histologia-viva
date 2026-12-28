@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci --prefix back --omit=dev && npm ci --prefix front",
+  "installCommand": "npm ci --prefix back --omit=dev && npm ci --prefix front --include=dev",
   "buildCommand": "npm run build --prefix front",
   "outputDirectory": "front/dist/front/browser",
   "regions": ["gru1"],
