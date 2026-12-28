@@ -23,12 +23,15 @@ Todo texto de interface é em português do Brasil.
 
 Decidido em 28/12/2026: seguir o molde dos outros projetos do Vinicius (`esporte-ulbra`), no lugar de NestJS, Prisma e Docker.
 
+Hospedagem de demonstração, decidida em 28/12/2026: Vercel (interface e API) e Supabase (PostgreSQL). O domínio definitivo segue em aberto.
+
 Estrutura:
 
 ```
 back/         API Express (knexfile, migrations, seeds, src, tests)
 front/        Angular
 e2e/          testes no navegador
+api/          entrada da API na Vercel
 referencia/   código original (no .gitignore)
 ```
 

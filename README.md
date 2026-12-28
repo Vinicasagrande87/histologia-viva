@@ -67,6 +67,27 @@ O `test:e2e` usa o Microsoft Edge, o último build e um banco separado. Para usa
 - Aplicar migrations sem apagar dados: `npm run migrate`, na pasta `back`
 - Produção: `NODE_ENV=production`, com `DATABASE_URL` (PostgreSQL) e `JWT_SECRET` definidos
 
+## Publicação (Vercel e Supabase)
+
+Cada envio para a branch `main` publica o site. A Vercel compila o Angular e roda a API em `api/index.js` (ver `vercel.json`). O banco é o PostgreSQL do Supabase, no schema `histologia`, com um usuário próprio (`histologia_app`). Esse schema não aparece na API pública do Supabase.
+
+Variáveis na Vercel:
+
+| Nome | Valor |
+|---|---|
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | conexão do transaction pooler, porta 6543, sem `sslmode` |
+| `JWT_SECRET` | 32 caracteres aleatórios ou mais |
+| `PASTA_CONTEUDO` | `acervo-aberto` |
+| `PROXIES` | `1` |
+
+Na pasta `back`, com `NODE_ENV=production` e `DATABASE_URL` na porta **5432**:
+
+- Migrations novas: `npm run migrate`, antes de publicar o código que depende delas.
+- Banco vazio: `npm run iniciar:producao`, com `ADMIN_NOME`, `ADMIN_EMAIL` e `ADMIN_SENHA`.
+- Conteúdo do rim: `npm run conteudo:rim`, com `PERMITIR_EM_REVISAO=1` enquanto o Bruno não revisar.
+- Testes da API no PostgreSQL: `TESTE_DATABASE_URL=... npm test -- --testTimeout=60000`. **Apagam tudo**: use um usuário e um schema só para isso.
+
 ## Página inicial
 
 - Fica em `front/src/app/inicio/` e aparece só para quem não entrou. Quem já entrou vai direto para a sua área.

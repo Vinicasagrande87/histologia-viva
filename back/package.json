@@ -13,6 +13,7 @@
     "seed": "knex seed:run",
     "seed:atlas": "knex seed:run --specific=02_atlas_exemplo.js",
     "conteudo:rim": "node scripts/carregarRim.js",
+    "iniciar:producao": "knex migrate:latest && node scripts/iniciarProducao.js",
     "test": "cross-env NODE_ENV=test jest --runInBand"
   },
   "jest": {

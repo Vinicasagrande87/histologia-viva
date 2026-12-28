@@ -21,7 +21,8 @@ function tamanhoJpeg(arquivo) {
 const relativos = (pontos, [w, h]) => JSON.stringify(pontos.map(([x, y]) => [Number((x / w).toFixed(4)), Number((y / h).toFixed(4))]));
 
 async function carregar() {
-  if (process.env.NODE_ENV === 'production') throw new Error('Conteúdo ainda sem revisão: não pode ir para produção');
+  // Na demonstracao para o Dr. Bruno, PERMITIR_EM_REVISAO=1 libera; a tela mostra o aviso de revisao
+  if (process.env.NODE_ENV === 'production' && process.env.PERMITIR_EM_REVISAO !== '1') throw new Error('Conteúdo ainda sem revisão: não pode ir para produção');
   await db.transaction(async (trx) => {
     const inserir = async (tabela, dados) => (await trx(tabela).insert(dados).returning('id'))[0].id;
     const rim = await trx('orgaos').where({ slug: 'rim' }).first('id');
