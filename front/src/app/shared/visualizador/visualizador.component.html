@@ -1,0 +1,48 @@
+<div class="barra" role="group" aria-label="Controles da imagem">
+  <button type="button" class="leve pequeno" (click)="ampliar(1 / 1.4)" [disabled]="zoom() <= 1" aria-label="Diminuir o zoom">−</button>
+  <output aria-label="Zoom">{{ (zoom() * 100).toFixed(0) }}%</output>
+  <button type="button" class="leve pequeno" (click)="ampliar(1.4)" [disabled]="noMaximo()" aria-label="Aumentar o zoom">+</button>
+  <button type="button" class="leve pequeno" (click)="enquadrar()">Enquadrar</button>
+  @if (podeOcultar()) {
+    <button type="button" class="leve pequeno" (click)="contornos.set(!contornos())">{{ contornos() ? 'Ocultar contornos' : 'Mostrar contornos' }}</button>
+  }
+</div>
+
+<div
+  #area
+  class="area"
+  [class.arrastando]="arrastando()"
+  tabindex="0"
+  role="group"
+  aria-label="Imagem ampliável. Use as setas para mover, mais e menos para o zoom e zero para enquadrar."
+  (keydown)="tecla($event)"
+  (wheel)="roda($event)"
+  (pointerdown)="apertar($event)"
+  (pointermove)="deslizar($event)"
+  (pointerup)="soltar($event)"
+  (pointercancel)="soltar($event)"
+>
+  <div class="palco" [style.width.px]="palco().w" [style.height.px]="palco().h" [style.transform]="'translate(' + palco().x + 'px,' + palco().y + 'px)'">
+    <img [src]="src()" [alt]="descricao()" draggable="false" (error)="falhou.set(true)" />
+    @if (contornos() && !falhou()) {
+      <svg [attr.viewBox]="'0 0 ' + largura() + ' ' + altura()" preserveAspectRatio="none">
+        @for (p of poligonos(); track p.id) {
+          <polygon
+            [attr.points]="p.pontos"
+            [class.selecionada]="selecionada() === p.id"
+            [class.certa]="marcas()[p.id] === 'certa'"
+            [class.errada]="marcas()[p.id] === 'errada'"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="p.rotulo"
+            [attr.aria-pressed]="selecionada() === p.id"
+            (click)="selecionar(p.id)"
+            (keydown.enter)="selecionar(p.id)"
+            (keydown.space)="selecionar(p.id); $event.preventDefault()"
+          />
+        }
+      </svg>
+    }
+  </div>
+  @if (falhou()) {<p class="falha" role="alert">A imagem não abriu. Recarregue a página ou confira se o seu acesso continua válido.</p>}
+</div>

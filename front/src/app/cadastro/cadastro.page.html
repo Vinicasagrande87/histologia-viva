@@ -1,0 +1,16 @@
+<main class="conteudo estreito">
+  <p><a routerLink="/">Voltar ao início</a></p>
+  <div>
+    <h1>Fazer cadastro</h1>
+    <p class="suave">O cadastro não libera o atlas. Depois dele, o administrador autoriza o seu plano.</p>
+  </div>
+  <form class="cartao" (ngSubmit)="cadastrar()">
+    <app-aviso [erro]="erro()" />
+    <label>Nome <input name="nome" autocomplete="name" maxlength="200" required [(ngModel)]="form.nome" /></label>
+    <label>E-mail <input name="email" type="email" autocomplete="username" maxlength="200" required [(ngModel)]="form.email" /></label>
+    <label>Instituição (opcional) <input name="instituicao" autocomplete="organization" maxlength="200" [(ngModel)]="form.instituicao" /></label>
+    <label>Senha (mínimo de 8 caracteres) <input name="senha" type="password" autocomplete="new-password" maxlength="200" required [(ngModel)]="form.senha" /></label>
+    <button [disabled]="enviando() || !form.nome || !form.email || form.senha.length < 8">{{ enviando() ? 'Enviando...' : 'Criar conta' }}</button>
+  </form>
+  <p>Já tem conta? <a routerLink="/entrar">Entrar</a></p>
+</main>

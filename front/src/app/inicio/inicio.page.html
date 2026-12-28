@@ -1,0 +1,71 @@
+<div class="abertura">
+  <header>
+    <a class="marca" routerLink="/">Histologia Viva</a>
+    <nav aria-label="Acesso">
+      <a class="login" routerLink="/entrar">Fazer login</a>
+      <a class="cadastro" routerLink="/cadastro">Cadastre-se</a>
+    </nav>
+  </header>
+
+  <section class="apresentacao">
+    <div class="chamada">
+      <h1>Aprenda histologia explorando a lâmina</h1>
+      <p>Um laboratório virtual para estudantes, criado pelo Dr. Bruno S. Adami. Amplie o tecido, clique nas estruturas e teste o que você reconhece.</p>
+      <a class="cadastro grande" routerLink="/cadastro">Cadastre-se</a>
+    </div>
+    <app-campo />
+  </section>
+</div>
+
+<main>
+  <app-misterio />
+
+  <section class="nefron">
+    <div class="texto">
+      <h2>Acompanhe o filtrado pelo néfron</h2>
+      <p>No Néfron vivo, você segue o caminho do corpúsculo ao ducto coletor em seis etapas. Dá para pausar, mudar a velocidade e ligar a vasopressina para ver a água sair do ducto.</p>
+    </div>
+    <svg viewBox="50 40 660 550" role="img" aria-label="Esquema animado do néfron">
+      <circle cx="120" cy="120" r="52" />
+      @for (t of trechos; track t.chave) {<path class="tubo" [attr.d]="t.d" [attr.stroke-width]="t.espessura" />}
+      <path class="filtrado" [attr.d]="percurso" />
+    </svg>
+  </section>
+
+  <section class="pratica">
+    <div class="texto">
+      <h2>Será que você reconhece?</h2>
+      <p>Na prática, você identifica a estrutura direto na imagem e recebe a explicação na hora. Experimente com esta lâmina da medula renal.</p>
+    </div>
+    <app-questao-amostra />
+  </section>
+
+  <section class="modulos">
+    <h2>Um atlas organizado por órgão</h2>
+    <p class="disponivel">@for (m of disponiveis; track m) {<span>{{ m }}</span>} <small>já disponível</small></p>
+    <div>
+      <p><strong>Em preparação</strong></p>
+      <ul>@for (m of emPreparacao; track m) {<li>{{ m }}</li>}</ul>
+    </div>
+  </section>
+
+  <section class="acesso">
+    <h2>Como começar</h2>
+    <ol>
+      <li><strong>Cadastre-se</strong> Informe nome, e-mail e senha.</li>
+      <li><strong>Aguarde a liberação</strong> O cadastro sozinho não abre o atlas: a administração autoriza o seu plano.</li>
+      <li><strong>Estude</strong> Com o acesso liberado, entre pelo computador ou pelo celular.</li>
+    </ol>
+    <div class="linha">
+      <a class="botao" routerLink="/cadastro">Cadastre-se</a>
+      <a routerLink="/entrar">Já tenho conta</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Conteúdo em revisão pelo Dr. Bruno S. Adami. Contornos e simulações são aproximações didáticas.</p>
+  <p>Imagens recortadas e reduzidas:
+    @for (c of creditos; track c.titulo) {<span><a [href]="c.url" target="_blank" rel="noopener">{{ c.titulo }}</a>, {{ c.autor }}, <a [href]="c.licencaUrl" target="_blank" rel="noopener">{{ c.licenca }}</a>{{ $last ? '.' : '; ' }}</span>}
+  </p>
+</footer>

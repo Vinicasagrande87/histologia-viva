@@ -1,0 +1,121 @@
+<div class="conteudo">
+  <p><a routerLink="/admin/participantes">Voltar aos participantes</a></p>
+  <app-aviso [erro]="erro()" [mensagem]="mensagem()" />
+
+  @if (convite(); as link) {
+    <section class="cartao">
+      <h2>Link de convite</h2>
+      <p class="suave">Envie só para esta pessoa. Vale 7 dias e uma única vez.</p>
+      <label>Link <input readonly [value]="link" /></label>
+      <button type="button" class="leve" (click)="copiarConvite()">Copiar link</button>
+    </section>
+  }
+
+  @if (ficha(); as f) {
+    <div class="linha">
+      <h1>{{ f.usuario.nome }}{{ ehVoce() ? ' (você)' : '' }}</h1>
+      @if (!f.usuario.ativo) {<span class="selo ruim">Conta desativada</span>}
+      @if (!f.usuario.tem_senha) {<span class="selo">Ainda não criou a senha</span>}
+    </div>
+
+    <section class="cartao">
+      <h2>Acesso ao atlas</h2>
+      @if (f.acessos.length) {
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Plano</th><th>Início</th><th>Fim</th><th>Situação</th><th></th></tr></thead>
+            <tbody>
+              @for (a of f.acessos; track a.id) {
+                <tr>
+                  <td>{{ a.plano }}</td>
+                  <td>{{ dataBr(a.inicio) }}</td>
+                  <td>
+                    @if (editandoPrazo() === a.id) {
+                      <input type="date" aria-label="Novo fim (vazio = sem prazo)" [min]="a.inicio" [(ngModel)]="novoFim" />
+                    } @else {{{ dataBr(a.fim) }}}
+                  </td>
+                  <td><span class="selo" [class.bom]="a.situacao === 'vigente'" [class.ruim]="a.situacao === 'revogado'">{{ a.situacao }}</span></td>
+                  <td>
+                    <div class="linha">
+                      @if (editandoPrazo() === a.id) {
+                        <button type="button" class="pequeno" (click)="salvarPrazo(a)">Salvar prazo</button>
+                        <button type="button" class="leve pequeno" (click)="editandoPrazo.set(null)">Cancelar</button>
+                      } @else if (a.situacao !== 'revogado') {
+                        <button type="button" class="leve pequeno" (click)="abrirPrazo(a)">Mudar prazo</button>
+                        <button type="button" class="perigo pequeno" (click)="revogar(a)">Revogar</button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="suave">Nenhum acesso liberado até agora.</p>
+      }
+      <form (ngSubmit)="liberar()">
+        <div class="grade">
+          <label>Liberar pelo plano
+            <select name="plano" [(ngModel)]="liberacao().plano_id" (ngModelChange)="sugerirFim()">
+              <option [ngValue]="null">Escolha o plano</option>
+              @for (p of planos(); track p.id) {<option [ngValue]="p.id">{{ p.nome }}</option>}
+            </select>
+          </label>
+          <label>Início <input name="inicio" type="date" required [(ngModel)]="liberacao().inicio" (ngModelChange)="sugerirFim()" /></label>
+          <label>Último dia (vazio = sem prazo) <input name="fim" type="date" [min]="liberacao().inicio" [(ngModel)]="liberacao().fim" /></label>
+        </div>
+        <button [disabled]="!liberacao().plano_id || !liberacao().inicio">Liberar acesso</button>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <h2>Planos que a pessoa pode contratar</h2>
+      @for (a of f.autorizacoes; track a.id) {
+        <div class="linha entre">
+          <span>{{ a.plano }} ({{ reais(a.preco_centavos) }}, {{ duracao(a.duracao_dias).toLowerCase() }}){{ a.ativo ? '' : ', plano desativado' }}</span>
+          <button type="button" class="perigo pequeno" (click)="desautorizar(a)">Retirar</button>
+        </div>
+      } @empty {
+        <p class="suave">Nenhum plano autorizado.</p>
+      }
+      <form (ngSubmit)="autorizar()">
+        <label>Autorizar plano
+          <select name="autorizar" [(ngModel)]="planoAutorizar">
+            <option [ngValue]="null">Escolha o plano</option>
+            @for (p of autorizaveis(); track p.id) {<option [ngValue]="p.id">{{ p.nome }}</option>}
+          </select>
+        </label>
+        <button class="leve" [disabled]="!planoAutorizar()">Autorizar</button>
+      </form>
+    </section>
+
+    <form class="cartao" (ngSubmit)="salvar()">
+      <h2>Dados cadastrais</h2>
+      <div class="grade">
+        <label>Nome <input name="nome" maxlength="200" [(ngModel)]="dados.nome" /></label>
+        <label>E-mail <input name="email" type="email" maxlength="200" [(ngModel)]="dados.email" /></label>
+        <label>Instituição (opcional) <input name="instituicao" maxlength="200" [(ngModel)]="dados.instituicao" /></label>
+        <label>Papel
+          <select name="papel" [(ngModel)]="dados.papel" [disabled]="ehVoce()">
+            <option value="participante">Participante</option>
+            <option value="editor">Editor</option>
+            <option value="administrador">Administrador</option>
+          </select>
+        </label>
+      </div>
+      <button [disabled]="!dados.nome || !dados.email">Salvar dados</button>
+    </form>
+
+    @if (!ehVoce()) {
+      <section class="cartao">
+        <h2>Conta</h2>
+        <div class="linha">
+          <button type="button" class="leve" [disabled]="!f.usuario.ativo" (click)="gerarConvite()">{{ f.usuario.tem_senha ? 'Gerar link para redefinir a senha' : 'Gerar novo convite' }}</button>
+          <button type="button" class="leve" (click)="alternarAtivo(!f.usuario.ativo)">{{ f.usuario.ativo ? 'Desativar conta' : 'Reativar conta' }}</button>
+          <button type="button" class="perigo" (click)="excluir()">Excluir dados pessoais</button>
+        </div>
+      </section>
+    }
+  }
+</div>

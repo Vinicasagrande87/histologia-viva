@@ -1,0 +1,16 @@
+<main class="conteudo estreito">
+  <p><a routerLink="/">Voltar ao início</a></p>
+  <div>
+    <h1>Histologia Viva</h1>
+    <p class="suave">Laboratório virtual de histologia humana, criado pelo Dr. Bruno S. Adami.</p>
+  </div>
+  <form class="cartao" (ngSubmit)="entrar()">
+    <h2>Entrar</h2>
+    <app-aviso [erro]="erro()" />
+    <label>E-mail <input name="email" type="email" autocomplete="username" required [(ngModel)]="email" /></label>
+    <label>Senha <input name="senha" type="password" autocomplete="current-password" required [(ngModel)]="senha" /></label>
+    <button [disabled]="enviando() || !email || !senha">{{ enviando() ? 'Entrando...' : 'Entrar' }}</button>
+    <p class="suave">Esqueceu a senha? Peça um novo link ao administrador.</p>
+  </form>
+  <p>Ainda não tem conta? <a routerLink="/cadastro">Fazer cadastro</a></p>
+</main>

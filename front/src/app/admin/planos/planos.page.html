@@ -1,0 +1,42 @@
+<div class="conteudo">
+  <h1>Planos</h1>
+  <app-aviso [erro]="erro()" [mensagem]="mensagem()" />
+
+  <form class="cartao" (ngSubmit)="salvar()">
+    <h2>{{ form().id ? 'Editar plano' : 'Novo plano' }}</h2>
+    <div class="grade">
+      <label>Nome <input name="nome" maxlength="200" [(ngModel)]="form().nome" /></label>
+      <label>Preço (R$) <input name="preco" inputmode="decimal" placeholder="39,90" [(ngModel)]="form().preco" /></label>
+      <label>Duração em dias (vazio = sem prazo) <input name="dias" type="number" min="1" max="36500" [(ngModel)]="form().dias" /></label>
+    </div>
+    <label>Descrição (opcional) <input name="descricao" maxlength="1000" [(ngModel)]="form().descricao" /></label>
+    <div class="linha">
+      <button [disabled]="!form().nome || !form().preco">{{ form().id ? 'Salvar plano' : 'Criar plano' }}</button>
+      @if (form().id) {<button type="button" class="leve" (click)="limpar()">Cancelar</button>}
+    </div>
+  </form>
+
+  <div class="rolagem">
+    <table>
+      <thead><tr><th>Plano</th><th class="numero">Preço</th><th>Duração</th><th>Situação</th><th></th></tr></thead>
+      <tbody>
+        @for (p of planos(); track p.id) {
+          <tr>
+            <td><strong>{{ p.nome }}</strong><p class="suave">{{ p.descricao }}</p></td>
+            <td class="numero">{{ reais(p.preco_centavos) }}</td>
+            <td>{{ duracao(p.duracao_dias) }}</td>
+            <td><span class="selo" [class.bom]="p.ativo">{{ p.ativo ? 'Ativo' : 'Desativado' }}</span></td>
+            <td>
+              <div class="linha">
+                <button type="button" class="leve pequeno" (click)="editar(p)">Editar</button>
+                <button type="button" class="leve pequeno" (click)="alternar(p)">{{ p.ativo ? 'Desativar' : 'Ativar' }}</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5">Nenhum plano cadastrado. Crie o primeiro acima.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

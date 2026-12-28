@@ -1,0 +1,40 @@
+@if (etapa(); as e) {
+  <div class="controles">
+    <button type="button" (click)="rodando.set(!rodando())">{{ rodando() ? 'Pausar' : 'Animar' }}</button>
+    <label class="velocidade">Velocidade: {{ velocidade().toLocaleString('pt-BR') }}x
+      <input type="range" min="0.25" max="3" step="0.25" [(ngModel)]="velocidade" />
+    </label>
+    <label class="opcao"><input type="checkbox" [(ngModel)]="vasopressina" /> Com vasopressina</label>
+  </div>
+
+  <div class="quadro">
+    <svg viewBox="30 40 760 550" role="img" aria-label="Esquema do néfron com o filtrado em movimento">
+      <circle class="capsula" cx="120" cy="120" r="52" />
+      @for (t of trechos; track t.chave) {
+        <path class="tubo" [class.ativo]="t.chave === chave()" [attr.d]="t.d" [attr.stroke-width]="t.espessura" (click)="chave.set(t.chave)" />
+        <path #caminho class="guia" [attr.d]="t.d" />
+      }
+      @for (p of particulas(); track $index) {<circle class="particula" [attr.cx]="p.x" [attr.cy]="p.y" r="3.5" />}
+      @for (g of gotas(); track $index) {<circle class="gota" [attr.cx]="g.x" [attr.cy]="g.y" r="5" [attr.opacity]="g.opacidade" />}
+    </svg>
+
+    <div class="lado">
+      <ol>
+        @for (item of etapas; track item.chave) {
+          <li><button type="button" class="item" [class.ativo]="item.chave === chave()" [attr.aria-pressed]="item.chave === chave()" (click)="chave.set(item.chave)">{{ $index + 1 }}. {{ item.nome }}</button></li>
+        }
+      </ol>
+      <div aria-live="polite">
+        <h2>{{ e.nome }}</h2>
+        <p>{{ e.texto }}</p>
+      </div>
+      <div class="linha">
+        <button type="button" class="leve pequeno" [disabled]="indice() === 0" (click)="passo(-1)">Etapa anterior</button>
+        <button type="button" class="leve pequeno" [disabled]="indice() === etapas.length - 1" (click)="passo(1)">Próxima etapa</button>
+      </div>
+    </div>
+  </div>
+  <p class="suave">Simulação didática e aproximada: formas, proporções e velocidades não são medidas reais.</p>
+} @else {
+  <p>Este módulo não tem a simulação do néfron.</p>
+}

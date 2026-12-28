@@ -1,0 +1,77 @@
+<app-topo />
+<main class="conteudo">
+  <h1>Minha conta</h1>
+  <app-aviso [erro]="erro()" [mensagem]="mensagem()" />
+
+  @if (ficha(); as f) {
+    <section class="cartao">
+      <h2>Situação do acesso</h2>
+      @for (a of vigentes(); track a.id) {
+        <p><span class="selo bom">Liberado</span> {{ a.plano }}. {{ a.fim ? 'Válido até ' + dataBr(a.fim) + '.' : 'Sem prazo para terminar.' }}</p>
+      } @empty {
+        <p><span class="selo">Sem acesso</span> O atlas abre quando o administrador liberar o seu acesso.</p>
+      }
+      @if (vigentes().length) {<a class="botao" routerLink="/atlas">Abrir o atlas</a>}
+    </section>
+
+    <section class="cartao">
+      <h2>Planos autorizados para você</h2>
+      @for (p of f.autorizacoes; track p.id) {
+        <div class="linha entre">
+          <div>
+            <strong>{{ p.plano }}</strong>
+            <p class="suave">{{ reais(p.preco_centavos) }}. {{ duracao(p.duracao_dias) }}. {{ p.descricao }}</p>
+          </div>
+          <button type="button" disabled>Contratar</button>
+        </div>
+      } @empty {
+        <p class="suave">Nenhum plano autorizado até agora.</p>
+      }
+      @if (f.autorizacoes.length) {<p class="suave">O pagamento pela plataforma ainda não está disponível.</p>}
+    </section>
+
+    <section class="cartao">
+      <h2>Pedidos</h2>
+      @if (f.pedidos.length) {
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Data</th><th>Plano</th><th class="numero">Valor</th><th>Situação</th></tr></thead>
+            <tbody>
+              @for (p of f.pedidos; track p.id) {
+                <tr><td>{{ p.criado_em | date: 'dd/MM/yyyy' }}</td><td>{{ p.plano }}</td><td class="numero">{{ reais(p.valor_centavos) }}</td><td>{{ p.situacao }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="suave">Você ainda não tem pedidos.</p>
+      }
+    </section>
+
+    <form class="cartao" (ngSubmit)="salvarDados()">
+      <h2>Dados pessoais</h2>
+      <div class="grade">
+        <label>Nome <input name="nome" maxlength="200" required [(ngModel)]="dados.nome" /></label>
+        <label>Instituição (opcional) <input name="instituicao" maxlength="200" [(ngModel)]="dados.instituicao" /></label>
+      </div>
+      <p class="suave">E-mail: {{ f.usuario.email }}. Para trocar, fale com o administrador.</p>
+      <button [disabled]="!dados.nome.trim()">Salvar dados</button>
+    </form>
+
+    <form class="cartao" (ngSubmit)="trocarSenha()">
+      <h2>Trocar a senha</h2>
+      <div class="grade">
+        <label>Senha atual <input name="atual" type="password" autocomplete="current-password" [(ngModel)]="senhas().atual" /></label>
+        <label>Nova senha (mínimo de 8 caracteres) <input name="nova" type="password" autocomplete="new-password" maxlength="200" [(ngModel)]="senhas().nova" /></label>
+      </div>
+      <button [disabled]="!senhas().atual || senhas().nova.length < 8">Trocar senha</button>
+    </form>
+
+    <form class="cartao" (ngSubmit)="excluir()">
+      <h2>Excluir a conta</h2>
+      <p class="suave">Apaga nome, e-mail e instituição e encerra o acesso. Os pedidos ficam registrados sem identificar você.</p>
+      <label>Confirme com a sua senha <input name="excluir" type="password" autocomplete="current-password" [(ngModel)]="senhaExcluir" /></label>
+      <button class="perigo" [disabled]="!senhaExcluir">Excluir minha conta</button>
+    </form>
+  }
+</main>

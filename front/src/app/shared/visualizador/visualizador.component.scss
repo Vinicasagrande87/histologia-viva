@@ -1,0 +1,16 @@
+:host { display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); }
+.barra { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+output { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.area { position: relative; overflow: hidden; height: clamp(240px, min(58vh, 85vw), 640px); background: #ece7f1; border: 1px solid var(--linha); border-radius: 8px; cursor: grab; touch-action: none; user-select: none; }
+.area.arrastando { cursor: grabbing; }
+.palco { position: absolute; top: 0; left: 0; }
+img, svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+img { pointer-events: none; }
+svg { pointer-events: none; }
+polygon { pointer-events: all; cursor: pointer; fill: #ffffff00; stroke: #1c1230; stroke-width: 2; vector-effect: non-scaling-stroke; outline: none; }
+polygon:hover { fill: #ffffff40; }
+polygon.selecionada { fill: #ffe06659; stroke: #1c1230; stroke-width: 4; }
+polygon.certa { fill: #2fa36b80; stroke: #0f4a2d; stroke-width: 4; }
+polygon.errada { fill: #d13a5580; stroke: #6d1024; stroke-width: 4; stroke-dasharray: 8 5; }
+polygon:focus-visible { stroke: #0b57d0; stroke-width: 5; }
+.falha { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; background: #ece7f1; }

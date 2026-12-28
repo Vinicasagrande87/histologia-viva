@@ -1,0 +1,62 @@
+$largura: 1180px;
+$lado: max(1.25rem, calc((100% - #{$largura}) / 2));
+
+// O escuro em volta da lamina e o que se ve pela ocular do microscopio
+.abertura { background: #1f1035; color: #fff; padding: 0 $lado; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; }
+header a { color: #fff; text-decoration: none; white-space: nowrap; }
+.marca { font: 600 1.3rem Georgia, serif; }
+nav { display: flex; align-items: center; gap: 1.5rem; }
+.login:hover { text-decoration: underline; text-underline-offset: .3em; }
+.cadastro { display: inline-block; background: #fff; color: var(--violeta-escuro) !important; font-weight: 600; text-decoration: none; padding: .5rem 1.1rem; border-radius: 6px; }
+.cadastro:hover { background: #fbdce8; }
+.grande { padding: .8rem 1.7rem; font-size: 1.1rem; }
+
+.apresentacao { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: center; padding: 2rem 0 3.5rem; }
+.chamada { display: grid; gap: 1.5rem; justify-items: start; }
+h1 { font-size: clamp(2.3rem, 4.8vw, 4rem); line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+.chamada p { font-size: 1.15rem; color: #e2d8f0; max-width: 32em; }
+
+main > section { padding: 5.5rem $lado; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -.01em; text-wrap: balance; }
+main p { max-width: 36em; }
+
+.nefron { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 3rem; align-items: center; }
+.texto { display: grid; gap: 1rem; font-size: 1.08rem; }
+.nefron svg { width: 100%; max-height: 520px; }
+circle { fill: #fbe4ee; stroke: var(--eosina); stroke-width: 4; }
+path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tubo { stroke: #e3b4cb; }
+.filtrado { stroke: var(--violeta); stroke-width: 7; stroke-dasharray: 0 44; animation: correr 1.6s linear infinite; }
+@keyframes correr { to { stroke-dashoffset: -44; } }
+
+.pratica { background: #f1ebf6; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 3rem; align-items: center; }
+
+.modulos { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 1.5rem 3rem; align-items: start; }
+.modulos > div { grid-column: 2; display: grid; gap: .5rem; }
+.disponivel { grid-column: 2; font: 600 clamp(2.6rem, 6vw, 4.4rem)/1 Georgia, serif; color: var(--eosina); }
+.disponivel small { margin-left: .75rem; font: 600 1rem 'Segoe UI', system-ui, sans-serif; color: var(--tinta); }
+ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 2rem; color: var(--suave); }
+ul li { padding: .3rem 0; break-inside: avoid; }
+
+.acesso { display: grid; gap: 2rem; border-top: 1px solid var(--linha); }
+ol { margin: 0; padding: 0 0 0 1.3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 3.5rem; }
+ol strong { display: block; font-size: 1.1rem; }
+ol li::marker { font-weight: 600; color: var(--eosina); }
+
+footer { background: #1f1035; color: #cfc3e0; padding: 2rem $lado; font-size: .88rem; display: grid; gap: .5rem; }
+footer a { color: #fff; }
+
+@media (max-width: 860px) {
+  .apresentacao, .nefron, .pratica, .modulos, ol { grid-template-columns: minmax(0, 1fr); }
+  .modulos > div, .disponivel { grid-column: 1; }
+  main > section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .apresentacao { padding-top: 1rem; }
+}
+@media (max-width: 430px) {
+  header { font-size: .92rem; gap: .6rem; }
+  .marca { font-size: 1.1rem; }
+  nav { gap: .8rem; }
+  nav .cadastro { padding: .4rem .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .filtrado { animation: none; } }

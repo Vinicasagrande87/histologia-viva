@@ -1,0 +1,36 @@
+@let l = lamina();
+<div class="quadro" [class.empilhado]="empilhado()">
+  <app-visualizador #visor [src]="imagem()" [descricao]="l.titulo" [largura]="l.largura" [altura]="l.altura" [regioes]="l.regioes" [(selecionada)]="selecionada" />
+
+  <div class="lado">
+    <h3>Estruturas</h3>
+    @if (l.regioes.length) {
+      <ul>
+        @for (r of l.regioes; track r.id) {
+          <li><button type="button" class="item" [class.ativo]="selecionada() === r.id" [attr.aria-pressed]="selecionada() === r.id" (click)="visor.focar(r)">{{ r.nome }}</button></li>
+        }
+      </ul>
+      <div aria-live="polite">
+        @if (regiao(); as r) {<p><strong>{{ r.nome }}.</strong> {{ r.descricao }}</p>}
+        @else {<p class="suave">Escolha uma estrutura na lista ou na imagem.</p>}
+      </div>
+    } @else {
+      <p class="suave">Esta imagem não tem estruturas marcadas.</p>
+    }
+  </div>
+</div>
+
+<p class="suave">Os contornos são aproximações didáticas.</p>
+
+<details>
+  <summary>Fonte e licença</summary>
+  <dl>
+    <dt>Imagem</dt><dd>@if (l.fonte.url) {<a [href]="l.fonte.url" target="_blank" rel="noopener">{{ l.fonte.titulo }}</a>} @else {{{ l.fonte.titulo }}}</dd>
+    <dt>Autor</dt><dd>{{ l.fonte.autor }}</dd>
+    <dt>Licença</dt><dd>@if (l.fonte.licenca_url) {<a [href]="l.fonte.licenca_url" target="_blank" rel="noopener">{{ l.fonte.licenca }}</a>} @else {{{ l.fonte.licenca }}}</dd>
+    @if (l.coloracao) {<dt>Coloração</dt><dd>{{ l.coloracao }}</dd>}
+    @if (l.resolucao) {<dt>Resolução</dt><dd>{{ l.resolucao }}</dd>}
+    @if (l.modificacoes) {<dt>Alterações na imagem</dt><dd>{{ l.modificacoes }}</dd>}
+    @if (l.fonte.doi) {<dt>DOI</dt><dd><a [href]="'https://doi.org/' + l.fonte.doi" target="_blank" rel="noopener">{{ l.fonte.doi }}</a></dd>}
+  </dl>
+</details>

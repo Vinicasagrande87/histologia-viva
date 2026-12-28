@@ -1,0 +1,37 @@
+<app-aviso [erro]="erro()" />
+
+@if (atual(); as q) {
+  <p class="suave">Questão {{ indice() + 1 }} de {{ questoes().length }}</p>
+  <h2>{{ q.enunciado }}</h2>
+  <app-visualizador
+    [src]="urlImagem(q.lamina.id)"
+    descricao="Imagem da questão"
+    [largura]="q.lamina.largura"
+    [altura]="q.lamina.altura"
+    [regioes]="q.regioes"
+    [marcas]="marcas()"
+    [podeOcultar]="false"
+    [bloqueado]="enviando() || !!correcao()"
+    [(selecionada)]="escolha"
+  />
+  <div class="resposta" role="status">
+    @if (correcao(); as c) {
+      <p><span class="selo" [class.bom]="c.certa" [class.ruim]="!c.certa">{{ c.certa ? 'Certa' : 'Errada' }}</span> A resposta é {{ c.nome }}, marcada em verde.</p>
+      @if (c.explicacao) {<p>{{ c.explicacao }}</p>}
+    } @else {
+      <p class="suave">{{ escolha() === null ? 'Selecione um contorno na imagem.' : 'Contorno selecionado. Confirme para ver a correção.' }}</p>
+    }
+  </div>
+  @if (correcao()) {
+    <button type="button" (click)="irPara(indice() + 1)">{{ indice() + 1 < questoes().length ? 'Próxima questão' : 'Ver resultado' }}</button>
+  } @else {
+    <button type="button" [disabled]="escolha() === null || enviando()" (click)="confirmar()">Confirmar resposta</button>
+  }
+  <p class="suave">Os contornos são aproximações didáticas.</p>
+} @else if (terminou()) {
+  <section class="cartao">
+    <h2>Você acertou {{ acertos() }} de {{ questoes().length }}</h2>
+    <p class="suave">O resultado não fica gravado.</p>
+    <button type="button" (click)="recomecar()">Praticar de novo</button>
+  </section>
+}

@@ -1,0 +1,15 @@
+{
+  "name": "histologia-viva",
+  "private": true,
+  "scripts": {
+    "instalar": "npm install && npm install --prefix back && npm install --prefix front",
+    "preparar": "npm run preparar --prefix back",
+    "build": "npm run build --prefix front",
+    "abrir": "npm run build && npm start --prefix back",
+    "test": "npm test --prefix back && npm test --prefix front -- --watch=false",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

@@ -1,0 +1,101 @@
+<div class="conteudo">
+  <div class="linha entre">
+    <h1>Participantes</h1>
+    <div class="linha">
+      <button type="button" (click)="modo.set(modo() === 'individual' ? 'fechado' : 'individual')" [attr.aria-expanded]="modo() === 'individual'">Pré-cadastrar</button>
+      <button type="button" class="leve" (click)="modo.set(modo() === 'lote' ? 'fechado' : 'lote')" [attr.aria-expanded]="modo() === 'lote'">Pré-cadastrar em lote</button>
+    </div>
+  </div>
+  <app-aviso [erro]="erro()" [mensagem]="mensagem()" />
+
+  @if (modo() !== 'fechado') {
+    <form class="cartao" (ngSubmit)="modo() === 'lote' ? criarLote() : criar()">
+      <h2>{{ modo() === 'lote' ? 'Pré-cadastro em lote' : 'Novo pré-cadastro' }}</h2>
+      @if (modo() === 'lote') {
+        <label>Uma pessoa por linha: nome; e-mail; instituição (opcional)
+          <textarea name="lote" placeholder="Maria Silva; maria@exemplo.com; Universidade" [(ngModel)]="textoLote"></textarea>
+        </label>
+      }
+      <div class="grade">
+        @if (modo() === 'individual') {
+          <label>Nome <input name="nome" maxlength="200" [(ngModel)]="form().nome" /></label>
+          <label>E-mail <input name="email" type="email" maxlength="200" [(ngModel)]="form().email" /></label>
+          <label>Instituição (opcional) <input name="instituicao" maxlength="200" [(ngModel)]="form().instituicao" /></label>
+        }
+        <label>Já autorizar o plano
+          <select name="plano" [(ngModel)]="planoId">
+            <option [ngValue]="null">Nenhum por enquanto</option>
+            @for (p of planos(); track p.id) {<option [ngValue]="p.id">{{ p.nome }}</option>}
+          </select>
+        </label>
+      </div>
+      <p class="suave">Autorizar um plano não libera o atlas. A liberação é feita na ficha da pessoa.</p>
+      <button [disabled]="enviando() || (modo() === 'lote' ? !textoLote().trim() : !form().nome || !form().email)">Pré-cadastrar</button>
+    </form>
+  }
+
+  @if (resultados().length) {
+    <section class="cartao">
+      <div class="linha entre">
+        <h2>Links de convite</h2>
+        <button type="button" class="leve pequeno" (click)="copiarLinks()">Copiar links</button>
+      </div>
+      <p class="suave">Os links aparecem só agora e valem 7 dias. Se perder um, gere outro na ficha da pessoa.</p>
+      <div class="rolagem">
+        <table>
+          <tbody>
+            @for (r of resultados(); track $index) {
+              <tr>
+                <td>{{ emailDe(r) }}</td>
+                <td>@if (link(r); as l) {<code>{{ l }}</code>} @else {<span class="selo ruim">{{ erroDe(r) }}</span>}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <form class="grade" role="search" (ngSubmit)="carregar()">
+    <label>Buscar <input name="busca" type="search" placeholder="Nome, e-mail ou instituição" [(ngModel)]="busca" /></label>
+    <label>Acesso
+      <select name="acesso" [(ngModel)]="acesso" (ngModelChange)="carregar()">
+        <option value="">Todos</option>
+        <option value="com">Com acesso vigente</option>
+        <option value="sem">Sem acesso</option>
+      </select>
+    </label>
+    <button class="leve">Buscar</button>
+  </form>
+
+  @if (lista(); as l) {
+    <div class="rolagem">
+      <table>
+        <thead><tr><th>Nome</th><th>E-mail</th><th>Instituição</th><th>Papel</th><th>Acesso</th></tr></thead>
+        <tbody>
+          @for (u of l.itens; track u.id) {
+            <tr>
+              <td><a [routerLink]="['/admin/participantes', u.id]">{{ u.nome }}</a></td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.instituicao || '-' }}</td>
+              <td>{{ u.papel }}</td>
+              <td>
+                @if (!u.ativo) {<span class="selo ruim">Conta desativada</span>}
+                @else if (u.acesso_vigente) {<span class="selo bom">Vigente</span>}
+                @else if (!u.tem_senha) {<span class="selo">Convite pendente</span>}
+                @else {<span class="selo">Sem acesso</span>}
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5">Ninguém encontrado com esses filtros.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="linha">
+      <button type="button" class="leve pequeno" [disabled]="pagina() <= 1" (click)="carregar(pagina() - 1)">Anterior</button>
+      <span>Página {{ pagina() }} de {{ l.paginas }} ({{ l.total }} no total)</span>
+      <button type="button" class="leve pequeno" [disabled]="pagina() >= l.paginas" (click)="carregar(pagina() + 1)">Próxima</button>
+    </div>
+  }
+</div>

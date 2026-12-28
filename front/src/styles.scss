@@ -1,0 +1,60 @@
+// Cores inspiradas na coloracao H&E: violeta da hematoxilina e rosa da eosina
+:root {
+  --tinta: #2b2140;
+  --suave: #665d78;
+  --violeta: #55358c;
+  --violeta-escuro: #3d2468;
+  --eosina: #b8336a;
+  --fundo: #faf8fb;
+  --cartao: #ffffff;
+  --linha: #ded7e6;
+  --verde: #1d6b45;
+  --verde-fundo: #e3f3ea;
+  --erro: #a3233c;
+  --erro-fundo: #fbe9ec;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.5 'Segoe UI', system-ui, sans-serif; }
+h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 600; line-height: 1.2; margin: 0; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.2rem; }
+p { margin: 0; }
+a { color: var(--violeta); }
+:focus-visible { outline: 3px solid var(--eosina); outline-offset: 2px; }
+
+.conteudo { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.estreito { max-width: 440px; padding-top: 3.5rem; }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: 1.25rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.suave { color: var(--suave); }
+.linha { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.entre { justify-content: space-between; }
+.grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: end; }
+form { display: grid; gap: 1rem; }
+
+label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
+input, select, textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; padding: .55rem .7rem; border: 1px solid #a79db5; border-radius: 6px; background: #fff; }
+textarea { min-height: 8rem; resize: vertical; }
+
+button, .botao { font: inherit; font-weight: 600; cursor: pointer; padding: .55rem 1.1rem; border-radius: 6px; border: 1px solid var(--violeta); background: var(--violeta); color: #fff; text-decoration: none; justify-self: start; }
+button:hover:not(:disabled), .botao:hover { background: var(--violeta-escuro); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.leve { background: transparent; color: var(--violeta); }
+button.leve:hover:not(:disabled) { background: #efe9f7; }
+button.perigo { background: transparent; color: var(--erro); border-color: var(--erro); }
+button.perigo:hover:not(:disabled) { background: var(--erro-fundo); }
+button.pequeno { padding: .3rem .7rem; font-size: .875rem; }
+
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: .85rem; color: var(--suave); }
+th, td { padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
+
+.selo { display: inline-block; padding: .1rem .6rem; border-radius: 4px; font-size: .85rem; font-weight: 600; background: #eceaf0; color: var(--suave); white-space: nowrap; }
+.selo.bom { background: var(--verde-fundo); color: var(--verde); }
+.selo.ruim { background: var(--erro-fundo); color: var(--erro); }
+th.numero:not(:last-child), td.numero:not(:last-child) { padding-right: 1.75rem; }
+
+// Aviso vazio continua na pagina (leitores de tela precisam), mas sem ocupar espaco
+app-aviso:not(:has(p)) { position: absolute; }

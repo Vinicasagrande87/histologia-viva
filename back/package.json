@@ -1,0 +1,44 @@
+{
+  "name": "histologia-back",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API da Histologia Viva",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "preparar": "node scripts/preparar.js && knex migrate:latest && knex seed:run && npm run conteudo:rim",
+    "migrate": "knex migrate:latest",
+    "migrate:rollback": "knex migrate:rollback",
+    "seed": "knex seed:run",
+    "seed:atlas": "knex seed:run --specific=02_atlas_exemplo.js",
+    "conteudo:rim": "node scripts/carregarRim.js",
+    "test": "cross-env NODE_ENV=test jest --runInBand"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "./tests/ambiente.js"
+    ],
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  },
+  "dependencies": {
+    "argon2": "^0.45.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
+  }
+}
