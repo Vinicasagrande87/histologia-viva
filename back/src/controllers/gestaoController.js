@@ -30,7 +30,7 @@ async function historico(req, res) {
   const pagina = v.pagina(req.query.pagina);
   const consulta = db('historico as h');
   const grupo = String(req.query.acao || '');
-  if (['conta', 'participante', 'plano', 'acesso'].includes(grupo)) consulta.where('h.acao', 'like', `${grupo}.%`);
+  if (['conta', 'participante', 'plano', 'acesso', 'conteudo'].includes(grupo)) consulta.where('h.acao', 'like', `${grupo}.%`);
   const { total } = await consulta.clone().count({ total: '*' }).first();
   const linhas = await consulta
     .leftJoin('usuarios as autor', 'autor.id', 'h.autor_id')

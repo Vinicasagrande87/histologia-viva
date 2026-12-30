@@ -26,7 +26,7 @@ async function ver(req, res) {
 
 // GET /atlas/laminas/:id/imagem
 async function imagem(req, res, next) {
-  const lamina = await atlas.arquivoDaLamina(v.id(req.params.id));
+  const lamina = await atlas.arquivoDaLamina(v.id(req.params.id), req.usuario.papel === 'administrador');
   if (!lamina) throw new AppError('Imagem não encontrada', 404);
   // "root" impede que o nome gravado no banco saia da pasta de conteudo
   res.sendFile(lamina.arquivo, { root: PASTA_CONTEUDO, cacheControl: false }, (erro) => {

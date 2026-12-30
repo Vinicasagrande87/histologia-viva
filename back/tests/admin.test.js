@@ -19,6 +19,7 @@ const acoes = async () => (await db('historico').orderBy('id')).map((h) => h.aca
 describe('Permissoes', () => {
   const rotas = [
     ['get', '/painel'], ['get', '/pedidos'], ['get', '/historico'],
+    ['get', '/revisao'], ['get', '/revisao/rim'], ['put', '/revisao/laminas/1'], ['put', '/revisao/questoes/1'], ['put', '/revisao/etapas/1'],
     ['get', '/planos'], ['post', '/planos'], ['patch', '/planos/1'],
     ['get', '/participantes'], ['post', '/participantes'], ['post', '/participantes/lote'],
     ['get', '/participantes/1'], ['patch', '/participantes/1'], ['delete', '/participantes/1'],

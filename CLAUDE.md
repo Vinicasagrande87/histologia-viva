@@ -92,6 +92,7 @@ Tabelas do atlas (etapa 2): orgaos, fontes, laminas, regioes, questoes, etapas_n
 Imagens em `back/conteudo/` (fora do Git), entregues só pela API a quem tem acesso vigente.
 Rim (28/12/2026): o Bruno não tem o código nem os arquivos do site atual. Com o ok do Vinicius, o módulo usa imagens de
 acervos abertos e textos próprios (`back/acervo-aberto/rim/`), marcados com `revisado = false` até o Bruno conferir.
+Revisão: o administrador corrige textos, contornos, questões e etapas e aprova cada item em `/admin/revisao`. Ainda não envia imagens novas.
 Pendente na etapa 2: revisão do Bruno, versões alteradas das outras 5 preparações de ultraestrutura, vídeo da
 ultraestrutura com cortes e 3D, e validação do efeito da vasopressina no Néfron vivo.
 

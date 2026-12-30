@@ -169,3 +169,28 @@ export interface Correcao {
   nome: string;
   explicacao: string | null;
 }
+
+// --------------------------------------------------- revisao do conteudo
+export interface ResumoRevisao extends OrgaoResumo {
+  total: number;
+  revisados: number;
+}
+
+export type LaminaRevisao = Lamina & { alterada_de: number | null; revisado: boolean };
+export type EtapaRevisao = EtapaNefron & { id: number; revisado: boolean };
+
+export interface QuestaoRevisao {
+  id: number;
+  enunciado: string;
+  explicacao: string | null;
+  regiao_id: number; // resposta certa
+  lamina_id: number;
+  revisado: boolean;
+}
+
+export interface ModuloRevisao {
+  orgao: OrgaoResumo;
+  laminas: LaminaRevisao[];
+  questoes: QuestaoRevisao[];
+  etapas: EtapaRevisao[];
+}

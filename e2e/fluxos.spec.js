@@ -123,7 +123,7 @@ for (const [nome, largura] of [['computador', 1280], ['celular', 375]]) {
     };
     for (const rota of ['/', '/entrar', '/cadastro', '/convite/x']) await conferir(rota);
     await entrar(page, 'admin@exemplo.com');
-    for (const rota of ['/admin', '/admin/participantes', '/admin/participantes/2', '/admin/planos', '/admin/pedidos', '/admin/pagamentos', '/admin/historico', '/atlas', '/atlas/rim', '/atlas/rim/ultraestrutura', '/atlas/rim/nefron', '/atlas/rim/pratica']) await conferir(rota);
+    for (const rota of ['/admin', '/admin/revisao', '/admin/revisao/rim', '/admin/participantes', '/admin/participantes/2', '/admin/planos', '/admin/pedidos', '/admin/pagamentos', '/admin/historico', '/atlas', '/atlas/rim', '/atlas/rim/ultraestrutura', '/atlas/rim/nefron', '/atlas/rim/pratica']) await conferir(rota);
     await page.getByRole('button', { name: 'Sair' }).click();
     await entrar(page, 'ana@exemplo.com');
     await conferir('/conta');

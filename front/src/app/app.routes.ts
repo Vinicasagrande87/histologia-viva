@@ -1,5 +1,6 @@
 // Rotas. Cada pagina e baixada so quando aberta.
 import { Routes } from '@angular/router';
+import { sairSemSalvar } from './admin/revisao/sair.guard';
 import { adminGuard, authGuard, inicioGuard, visitanteGuard } from './core/guards/guards';
 
 export const routes: Routes = [
@@ -28,6 +29,8 @@ export const routes: Routes = [
     loadComponent: () => import('./admin/admin-shell.page').then((m) => m.AdminShellPage),
     children: [
       { path: '', loadComponent: () => import('./admin/painel/painel.page').then((m) => m.PainelPage) },
+      { path: 'revisao', loadComponent: () => import('./admin/revisao/revisao.page').then((m) => m.RevisaoPage) },
+      { path: 'revisao/:orgao', canDeactivate: [sairSemSalvar], loadComponent: () => import('./admin/revisao/revisao-modulo.page').then((m) => m.RevisaoModuloPage) },
       { path: 'participantes', loadComponent: () => import('./admin/participantes/participantes.page').then((m) => m.ParticipantesPage) },
       { path: 'participantes/:id', loadComponent: () => import('./admin/participante/participante.page').then((m) => m.ParticipantePage) },
       { path: 'planos', loadComponent: () => import('./admin/planos/planos.page').then((m) => m.PlanosPage) },

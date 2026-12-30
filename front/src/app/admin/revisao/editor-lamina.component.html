@@ -1,0 +1,36 @@
+<div class="imagem">
+  <app-visualizador [src]="imagem()" [descricao]="lamina().titulo" [largura]="lamina().largura" [altura]="lamina().altura" [regioes]="regioes()" [(selecionada)]="selecionada">
+    @if (atual(); as r) {<app-editor-contorno [pontos]="r.pontos" (pontosChange)="mudar(r.id, { pontos: $event })" />}
+  </app-visualizador>
+
+  <div class="lado">
+    <h3>Estruturas</h3>
+    <ul>
+      @for (r of regioes(); track r.id) {
+        <li><button type="button" class="item" [class.ativo]="r.id === selecionada()" [attr.aria-pressed]="r.id === selecionada()" (click)="escolher(r)">{{ r.nome || 'Sem nome' }}</button></li>
+      }
+    </ul>
+    <button type="button" class="leve pequeno" (click)="criar()">Nova estrutura</button>
+  </div>
+</div>
+
+@if (atual(); as r) {
+  <div class="cartao">
+    <p class="suave">Arraste os pontos para corrigir o contorno. Arraste um ponto menor para criar outro. Clique duas vezes em um ponto para remover. Aproxime com o zoom para ter mais precisão.</p>
+    <label>Nome da estrutura <input name="regiao" maxlength="200" [ngModel]="r.nome" (ngModelChange)="mudar(r.id, { nome: $event })" /></label>
+    <label>Explicação da estrutura <textarea name="explicacao" maxlength="2000" [ngModel]="r.descricao" (ngModelChange)="mudar(r.id, { descricao: $event })"></textarea></label>
+    <div class="linha">
+      @if (r.id > 0) {<button type="button" class="leve pequeno" [disabled]="!alterada(r)" (click)="desfazer(r)">Desfazer alterações desta estrutura</button>}
+      <button type="button" class="perigo pequeno" (click)="remover(r)">Remover estrutura</button>
+    </div>
+  </div>
+} @else {
+  <p class="suave">Escolha uma estrutura na lista ou na imagem para corrigir o contorno, o nome e a explicação.</p>
+}
+
+<div class="grade">
+  <label>Título da lâmina <input name="titulo" maxlength="200" [(ngModel)]="form().titulo" /></label>
+  <label>Coloração ou técnica <input name="coloracao" maxlength="200" [(ngModel)]="form().coloracao" /></label>
+</div>
+<label>Descrição da lâmina <textarea name="descricao" maxlength="2000" [(ngModel)]="form().descricao"></textarea></label>
+<p class="suave">Fonte: @if (lamina().fonte.url) {<a [href]="lamina().fonte.url" target="_blank" rel="noopener">{{ lamina().fonte.titulo }}</a>} @else {{{ lamina().fonte.titulo }}}, {{ lamina().fonte.autor }}, {{ lamina().fonte.licenca }}.</p>

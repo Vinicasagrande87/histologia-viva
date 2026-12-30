@@ -1,0 +1,19 @@
+.largo { max-width: 1320px; }
+progress { accent-color: var(--violeta); }
+.colunas { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 2rem; align-items: start; }
+nav { display: grid; gap: .4rem; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+nav h2 { font: 600 .9rem 'Segoe UI', system-ui, sans-serif; color: var(--suave); margin-top: .6rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+nav button { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: .5rem; width: 100%; text-align: left; font-weight: 400; background: none; color: var(--tinta); border: 0; padding: .45rem .5rem; }
+nav button:hover:not(:disabled) { background: #efe9f7; }
+nav button.ativo { background: #fff0b3; font-weight: 600; }
+.marca { width: 1.2rem; height: 1.2rem; margin-top: .12rem; border: 1px solid #a79db5; border-radius: 4px; font-size: .8rem; line-height: 1.1rem; text-align: center; background: #fff; }
+.marca.feito { background: var(--verde); border-color: var(--verde); color: #fff; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+section { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.titulo { font-size: 1.35rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; border-top: 1px solid var(--linha); padding-top: 1.25rem; }
+@media (max-width: 1000px) {
+  .colunas { grid-template-columns: minmax(0, 1fr); }
+  nav { position: static; max-height: 15rem; border: 1px solid var(--linha); border-radius: 8px; padding: .5rem; }
+}

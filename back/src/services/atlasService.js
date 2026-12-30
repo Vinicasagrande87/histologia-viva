@@ -9,15 +9,15 @@ const contarQuestoes = async (orgaoId) => Number((await db('questoes').where({ o
 
 const etapasNefron = (orgaoId) => db('etapas_nefron').where({ orgao_id: orgaoId }).orderBy('ordem').select('chave', 'nome', 'texto');
 
-// Laminas com contornos, fonte e a versao alterada (quando existe) dentro da normal
-async function laminas(orgaoId) {
+// Todas as laminas do orgao com contornos e fonte, inclusive as versoes alteradas
+async function laminasSoltas(orgaoId) {
   const linhas = await db('laminas')
     .join('fontes', 'fontes.id', 'laminas.fonte_id')
     .where({ orgao_id: orgaoId })
     .orderBy('laminas.ordem')
     .orderBy('laminas.id')
     .select(
-      'laminas.id', 'grupo', 'alterada_de', 'laminas.titulo', 'laminas.descricao', 'coloracao', 'resolucao', 'largura', 'altura', 'modificacoes',
+      'laminas.id', 'grupo', 'alterada_de', 'laminas.titulo', 'laminas.descricao', 'coloracao', 'resolucao', 'largura', 'altura', 'modificacoes', 'revisado',
       'fontes.titulo as fonte_titulo', 'fontes.autor', 'fontes.licenca', 'fontes.licenca_url', 'fontes.doi', 'fontes.url',
     );
   const regioes = await db('regioes')
@@ -26,12 +26,17 @@ async function laminas(orgaoId) {
     .orderBy('id')
     .select('id', 'lamina_id', 'nome', 'descricao', 'pontos');
 
-  const montadas = linhas.map(({ fonte_titulo, autor, licenca, licenca_url, doi, url, ...l }) => ({
+  return linhas.map(({ fonte_titulo, autor, licenca, licenca_url, doi, url, ...l }) => ({
     ...l,
     fonte: { titulo: fonte_titulo, autor, licenca, licenca_url, doi, url },
     regioes: regioes.filter((r) => r.lamina_id === l.id).map(({ lamina_id, ...r }) => lerPontos(r)),
   }));
-  const limpar = ({ alterada_de, ...l }) => l;
+}
+
+// O que o aluno ve: a versao alterada (quando existe) vai dentro da normal
+async function laminas(orgaoId) {
+  const montadas = await laminasSoltas(orgaoId);
+  const limpar = ({ alterada_de, revisado, ...l }) => l;
   return montadas
     .filter((l) => !l.alterada_de)
     .map((l) => {
@@ -59,7 +64,11 @@ async function questoes(orgaoId) {
 
 const daPublicada = (consulta) => consulta.join('orgaos', 'orgaos.id', 'orgao_id').where('orgaos.publicado', true);
 
-const arquivoDaLamina = (id) => daPublicada(db('laminas').where('laminas.id', id)).first('laminas.arquivo');
+// O administrador tambem abre imagens de modulos ainda em preparacao, para revisar
+const arquivoDaLamina = (id, ehAdmin) => {
+  const consulta = db('laminas').where('laminas.id', id);
+  return (ehAdmin ? consulta : daPublicada(consulta)).first('laminas.arquivo');
+};
 
 const questaoComResposta = (id) =>
   daPublicada(db('questoes').where('questoes.id', id))
@@ -74,4 +83,4 @@ async function emRevisao(orgaoId) {
   return pendentes.some(Boolean);
 }
 
-module.exports = { orgaoPublicado, emRevisao, contarQuestoes, etapasNefron, laminas, questoes, arquivoDaLamina, questaoComResposta, regiaoDaLamina };
+module.exports = { orgaoPublicado, emRevisao, contarQuestoes, etapasNefron, laminasSoltas, laminas, questoes, arquivoDaLamina, questaoComResposta, regiaoDaLamina };

@@ -20,6 +20,7 @@ import { mensagemErro } from '../../shared/formatos';
           <option value="acesso">Liberação de acesso</option>
           <option value="plano">Planos e autorizações</option>
           <option value="participante">Participantes</option>
+          <option value="conteudo">Revisão de conteúdo</option>
           <option value="conta">Ações na própria conta</option>
         </select>
       </label>

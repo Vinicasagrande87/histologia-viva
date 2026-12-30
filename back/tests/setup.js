@@ -36,7 +36,7 @@ async function entrar(usuario, senha = SENHA) {
   if (resposta.status !== 200) throw new Error(`login falhou: ${resposta.status}`);
   const csrf = lerCsrf(resposta);
   const chamar = (metodo) => (rota, corpo) => agente[metodo](`/api${rota}`).set('X-XSRF-TOKEN', csrf).send(corpo);
-  return { agente, csrf, get: (rota) => agente.get(`/api${rota}`), post: chamar('post'), patch: chamar('patch'), delete: chamar('delete') };
+  return { agente, csrf, get: (rota) => agente.get(`/api${rota}`), post: chamar('post'), patch: chamar('patch'), put: chamar('put'), delete: chamar('delete') };
 }
 
 const iniciar = () => {

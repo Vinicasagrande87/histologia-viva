@@ -32,6 +32,8 @@ async function carregar() {
     for (const tabela of ['laminas', 'questoes', 'etapas_nefron']) {
       if (await trx(tabela).where({ orgao_id, revisado: true }).first('id')) throw new Error('O rim já tem conteúdo revisado. Nada foi alterado.');
     }
+    // Correcoes feitas na tela de revisao, mesmo ainda sem aprovar, tambem nao podem ser perdidas
+    if (await trx('historico').where('acao', 'like', 'conteudo.%').first('id')) throw new Error('O conteúdo já foi corrigido na tela de revisão. Nada foi alterado.');
     for (const tabela of ['questoes', 'etapas_nefron', 'laminas']) await trx(tabela).where({ orgao_id }).del();
     await trx('fontes').whereNotIn('id', trx('laminas').select('fonte_id')).del();
 

@@ -33,6 +33,7 @@ import { TopoComponent } from '../shared/topo.component';
 export class AdminShellPage {
   itens = [
     { titulo: 'Resumo', link: '/admin' },
+    { titulo: 'Revisão', link: '/admin/revisao' },
     { titulo: 'Participantes', link: '/admin/participantes' },
     { titulo: 'Planos', link: '/admin/planos' },
     { titulo: 'Pedidos', link: '/admin/pedidos' },

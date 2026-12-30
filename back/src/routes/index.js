@@ -11,6 +11,7 @@ router.use('/conta', require('./conta.routes'));
 router.use('/participantes', require('./participante.routes'));
 router.use('/planos', require('./plano.routes'));
 router.use('/atlas', require('./atlas.routes'));
+router.use('/revisao', require('./revisao.routes'));
 router.get('/painel', auth, isAdmin, gestao.resumo);
 router.get('/pedidos', auth, isAdmin, gestao.pedidos);
 router.get('/historico', auth, isAdmin, gestao.historico);

@@ -102,6 +102,7 @@ Na pasta `back`, com `NODE_ENV=production` e `DATABASE_URL` na porta **5432**:
 - Os contornos são pontos de 0 a 1, relativos à largura e à altura da imagem.
 - O conteúdo do rim está em `back/acervo-aberto/rim/`: imagens com licença aberta e `conteudo.js`, com fontes, contornos, textos e questões. Pode ir para o Git, porque as licenças permitem redistribuir com o crédito.
 - `npm run conteudo:rim`, na pasta `back`, carrega esse conteúdo no banco. Troca só o rim. Recusa rodar em produção ou se algo do rim já estiver marcado como revisado.
+- A tela **Administração > Revisão** corrige textos, contornos, questões e etapas e aprova cada item. Depois da primeira correção feita ali, `conteudo:rim` se recusa a rodar, para não apagar o trabalho.
 - O aviso "Conteúdo em revisão" some quando todas as lâminas, questões e etapas do módulo tiverem `revisado` verdadeiro no banco.
 - `npm run seed:atlas`, na pasta `back`, recria o atlas de exemplo, com figuras geométricas usadas nos testes. Apaga o conteúdo do atlas, mas não mexe em usuários, planos e acessos.
 
@@ -117,4 +118,5 @@ Todas começam com `/api`. As de administrador exigem esse papel no servidor.
 | Participantes (admin) | `GET`, `POST /participantes`; `POST /participantes/lote`; `GET`, `PATCH`, `DELETE /participantes/:id`; `POST /participantes/:id/convite` |
 | Acesso (admin) | `POST /participantes/:id/autorizacoes`; `DELETE .../autorizacoes/:id`; `POST /participantes/:id/acessos`; `PATCH`, `DELETE .../acessos/:id` |
 | Planos (admin) | `GET`, `POST /planos`; `PATCH /planos/:id` |
+| Revisão (admin) | `GET /revisao`, `/revisao/:slug`; `PUT /revisao/laminas/:id`, `/revisao/questoes/:id`, `/revisao/etapas/:id` |
 | Consulta (admin) | `GET /painel`, `/pedidos`, `/historico` |

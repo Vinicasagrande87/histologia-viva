@@ -1,0 +1,41 @@
+<div class="conteudo largo">
+  <p><a routerLink="/admin/revisao">Todos os módulos</a></p>
+  @if (modulo(); as m) {
+    <div class="linha entre">
+      <h1>Revisão: {{ m.orgao.nome }}</h1>
+      <div class="linha"><progress [value]="aprovados()" [max]="itens().length" aria-label="Andamento"></progress><span>{{ aprovados() }} de {{ itens().length }} aprovados</span></div>
+    </div>
+  }
+  <app-aviso [erro]="erro()" [mensagem]="mensagem()" />
+
+  @if (atual(); as a) {
+    <div class="colunas">
+      <nav aria-label="Itens para revisar">
+        @for (g of grupos(); track g.titulo) {
+          <h2>{{ g.titulo }}</h2>
+          <ul>
+            @for (i of g.itens; track i.id) {
+              <li>
+                <button type="button" [class.ativo]="ehAberto(i)" [attr.aria-current]="ehAberto(i) ? 'true' : null" (click)="abrir(i)">
+                  <span class="marca" [class.feito]="i.revisado" aria-hidden="true">{{ i.revisado ? '✓' : '' }}</span><span>{{ i.titulo }}<span class="oculto">{{ i.revisado ? '(aprovado)' : '(pendente)' }}</span></span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </nav>
+
+      <section aria-label="Item aberto">
+        <div class="linha"><h2 class="titulo">{{ a.titulo }}</h2><span class="selo" [class.bom]="a.revisado">{{ a.revisado ? 'Aprovado' : 'Pendente' }}</span></div>
+        @if (lamina(); as l) {<app-editor-lamina #editor [lamina]="l" />}
+        @if (questao(); as q) {<app-editor-questao #editor [questao]="q" [lamina]="laminaDaQuestao()!" />}
+        @if (etapa(); as e) {<app-editor-etapa #editor [etapa]="e" />}
+        <div class="acoes">
+          <button type="button" [disabled]="salvando()" (click)="salvar(true)">{{ salvando() ? 'Salvando...' : 'Salvar e aprovar' }}</button>
+          <button type="button" class="leve" [disabled]="salvando()" (click)="salvar(false)">{{ a.revisado ? 'Salvar e voltar para pendente' : 'Salvar sem aprovar' }}</button>
+          <p class="suave">O que você salva aparece na hora para quem tem acesso, mesmo sem aprovar.</p>
+        </div>
+      </section>
+    </div>
+  }
+</div>

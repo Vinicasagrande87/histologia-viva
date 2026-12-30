@@ -27,6 +27,7 @@ export class VisualizadorComponent {
 
   private vistaValida = computed(() => limitar(this.vista(), this.caixa(), this.imagem()));
   zoom = computed(() => this.vistaValida().zoom);
+  olhando = this.vistaValida; // centro e zoom atuais, usado ao criar um contorno
   noMaximo = computed(() => this.zoom() >= ZOOM_MAXIMO);
   palco = computed(() => {
     const v = this.vistaValida();
